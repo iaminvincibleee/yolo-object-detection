@@ -1,17 +1,28 @@
 # YOLO Object Detection
 
-A practical computer-vision portfolio exploring object detection with Ultralytics YOLO. The focus is on a reproducible workflow: data preparation, training, evaluation, and inference.
+Runnable image-inference starter using Ultralytics YOLO. It downloads the small `yolo11n.pt` model on first use; no training dataset is bundled.
 
-## Project showcase
+## Run locally
 
-- **Custom dataset detection** — document annotation format, class definitions, train/validation split, and a small training run.
-- **Evaluation walkthrough** — interpret precision, recall, and mean average precision; inspect per-class results and representative failure cases.
-- **Inference demo** — run image or video predictions and export annotated outputs with configurable confidence and IoU thresholds.
+```bash
+python -m venv .venv
+source .venv/bin/activate  # Windows: .venv\\Scripts\\activate
+pip install -r requirements.txt
+python -m src.detect --image path/to/image.jpg --output-dir runs
+```
 
-## Quick start
+Predictions are written under `runs/predictions/`. Set `--weights` to a compatible local weights file and `--device cpu` to force CPU inference. A GPU requires compatible host drivers and a matching PyTorch/CUDA installation.
 
-Create a Python environment, install the Ultralytics package, and follow the instructions in the relevant project directory. Training and inference require compatible dependencies; GPU acceleration is optional. Verify the model and dataset licenses before use.
+## Training data
 
-## Responsible use
+`data/dataset.example.yaml` shows the expected Ultralytics dataset layout. Add your own licensed images and annotations locally; do not commit private or sensitive images. Train using the documented `yolo detect train data=... model=...` command from the Ultralytics CLI after preparing the dataset.
 
-Use datasets you have permission to use. Do not use example models for surveillance, identity inference, or other high-impact decisions. Treat detections as fallible and inspect false positives and false negatives.
+## Docker
+
+```bash
+docker build -t yolo-object-detection .
+docker run --rm -v "$PWD/images:/images" -v "$PWD/runs:/app/runs" \\
+  yolo-object-detection --image /images/example.jpg --output-dir /app/runs
+```
+
+Model downloads require network access on first run. Verify model and dataset licenses. This demo is not intended for identity recognition, surveillance, or high-impact decisions.

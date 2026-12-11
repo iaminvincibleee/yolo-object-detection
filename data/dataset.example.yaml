@@ -1,0 +1,6 @@
+# Copy this file and replace the paths with your own annotated dataset.
+path: /path/to/dataset
+train: images/train
+val: images/val
+names:
+  0: example_object
